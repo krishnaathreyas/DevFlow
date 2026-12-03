@@ -140,7 +140,7 @@ class _ContextScreenState extends State<ContextScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFF0F0F23),
       appBar: AppBar(
-        title: const Text('Enter Marketing Context'),
+        title: const Text('Create an Ad Brief'),
         automaticallyImplyLeading: false,
       ),
       body: SafeArea(
