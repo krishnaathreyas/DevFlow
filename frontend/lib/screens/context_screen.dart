@@ -218,6 +218,8 @@ class _ContextScreenState extends State<ContextScreen> {
                         TextStyle(color: Colors.grey.shade500, fontSize: 14),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.all(16),
+                    counterText: '${_contextController.text.length} characters',
+                    counterStyle: TextStyle(color: Colors.grey.shade500),
                   ),
                 ),
               ),
