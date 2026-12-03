@@ -155,38 +155,61 @@ class _ContextScreenState extends State<ContextScreen> {
                 margin: const EdgeInsets.only(bottom: 25),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1F1F3A),
-                  borderRadius: BorderRadius.circular(12),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF29294B), Color(0xFF1B1B32)],
+                  ),
+                  borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                       color: const Color(0xFF6366F1).withValues(alpha: 0.5)),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Row(
                   children: [
-                    const Text(
-                      'SCANNED PRODUCT',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF6366F1).withOpacity(0.18),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: const Icon(
+                        Icons.inventory_2_outlined,
+                        color: Color(0xFFA5A4FF),
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      product.name,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      product.description,
-                      style: TextStyle(
-                        color: Colors.grey.shade400,
-                        fontSize: 14,
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'SCANNED PRODUCT',
+                            style: TextStyle(
+                              color: Color(0xFFA5A4FF),
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 1.2,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            product.name,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            product.description,
+                            style: TextStyle(
+                              color: Colors.grey.shade400,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -197,14 +220,19 @@ class _ContextScreenState extends State<ContextScreen> {
               const SizedBox(height: 30),
               Text(
                 'Tell us about your local marketing needs:',
-                style: TextStyle(fontSize: 16, color: Colors.grey.shade400),
+                style: const TextStyle(
+                  fontSize: 16,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: 15),
               Container(
-                height: 200,
+                height: 180,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1F1F3A),
-                  borderRadius: BorderRadius.circular(12),
+                  color: const Color(0xFF19192F),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: Colors.white.withOpacity(0.08)),
                 ),
                 child: TextField(
                   controller: _contextController,
@@ -217,7 +245,17 @@ class _ContextScreenState extends State<ContextScreen> {
                     hintStyle:
                         TextStyle(color: Colors.grey.shade500, fontSize: 14),
                     border: InputBorder.none,
-                    contentPadding: const EdgeInsets.all(16),
+                    contentPadding: const EdgeInsets.all(18),
+                    prefixIcon: const Padding(
+                      padding: EdgeInsets.only(left: 14, right: 8, top: 14),
+                      child: Icon(
+                        Icons.edit_note,
+                        color: Color(0xFF8B88FF),
+                        size: 20,
+                      ),
+                    ),
+                    prefixIconConstraints:
+                        const BoxConstraints(minWidth: 42, minHeight: 42),
                   ),
                 ),
               ),
@@ -239,9 +277,12 @@ class _ContextScreenState extends State<ContextScreen> {
                   height: 150,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1F1F3A),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFF2A2A4E)),
+                    color: const Color(0xFF19192F),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: const Color(0xFF7774D9).withOpacity(0.45),
+                      style: BorderStyle.solid,
+                    ),
                   ),
                   child: provider.storeImage != null
                       ? ClipRRect(
@@ -253,10 +294,23 @@ class _ContextScreenState extends State<ContextScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(Icons.add_a_photo_outlined,
-                                color: Colors.grey.shade400, size: 40),
+                                color: const Color(0xFFA5A4FF), size: 36),
                             const SizedBox(height: 8),
-                            Text('Tap to upload store image',
-                                style: TextStyle(color: Colors.grey.shade400)),
+                            const Text(
+                              'Tap to upload store image',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Add a storefront photo for local flair',
+                              style: TextStyle(
+                                color: Colors.grey.shade500,
+                                fontSize: 12,
+                              ),
+                            ),
                           ],
                         ),
                 ),
@@ -280,9 +334,15 @@ class _ContextScreenState extends State<ContextScreen> {
                   return ActionChip(
                     label: Text(suggestion),
                     onPressed: () => _contextController.text = suggestion,
-                    backgroundColor: const Color(0xFF1F1F3A),
-                    labelStyle: const TextStyle(color: Colors.white),
-                    side: const BorderSide(color: Color(0xFF2A2A4E)),
+                    backgroundColor: const Color(0xFF242442),
+                    labelStyle: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    side: BorderSide(color: Colors.white.withOpacity(0.08)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
                   );
                 }).toList(),
               ),
@@ -303,7 +363,7 @@ class _ContextScreenState extends State<ContextScreen> {
                     backgroundColor: const Color(0xFF6366F1),
                     disabledBackgroundColor: Colors.grey.shade800,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(18),
                     ),
                   ),
                   child: _isButtonLoading || provider.isGenerating

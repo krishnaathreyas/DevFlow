@@ -39,29 +39,74 @@ class HomeScreen extends StatelessWidget {
               SizedBox(
                 height: 180,
                 width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF6366F1).withOpacity(0.18),
+                      blurRadius: 28,
+                      offset: const Offset(0, 12),
+                    ),
+                  ],
+                ),
                 child: ClipRRect(
-                  // This makes your image have the same rounded corners
-                  borderRadius: BorderRadius.circular(20),
-                  child: Image.asset(
-                    'assets/stock1.png',
-                    fit: BoxFit
-                        .cover, // This makes the image fill the space nicely
+                  borderRadius: BorderRadius.circular(24),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset('assets/stock1.png', fit: BoxFit.cover),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.black.withOpacity(0.05),
+                              Colors.black.withOpacity(0.8),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const Positioned(
+                        top: 16,
+                        left: 16,
+                        child: _HeroBadge(),
+                      ),
+                      const Positioned(
+                        left: 20,
+                        right: 20,
+                        bottom: 20,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Forge Your\nLocal Ads',
+                              style: TextStyle(
+                                fontSize: 30,
+                                height: 1.05,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              'Made for your neighborhood.',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.white70,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-              const SizedBox(height: 30),
-              const Text(
-                'Forge Your Local Ads',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
-                height: 60,
+                height: 58,
                 child: ElevatedButton.icon(
                   onPressed: () {
                     // Use the provider to navigate
@@ -78,20 +123,44 @@ class HomeScreen extends StatelessWidget {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6366F1),
+                    elevation: 4,
+                    shadowColor: const Color(0xFF6366F1).withOpacity(0.35),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
+                      borderRadius: BorderRadius.circular(18),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 40),
-              const Text(
-                'Recent Activities',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
+              const SizedBox(height: 34),
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Recent Activities',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1F1F3A),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      '${provider.recentActivities.length} updates',
+                      style: TextStyle(
+                        color: Colors.grey.shade400,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 20),
               // Build the list of recent activities from the provider
@@ -117,8 +186,13 @@ class HomeScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1F1F3A),
-        borderRadius: BorderRadius.circular(12),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF242442), Color(0xFF19192F)],
+        ),
+        border: Border.all(color: Colors.white.withOpacity(0.06)),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
         children: [
@@ -160,6 +234,38 @@ class HomeScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 12,
               color: Colors.grey.shade500,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroBadge extends StatelessWidget {
+  const _HeroBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.38),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white.withOpacity(0.2)),
+      ),
+      child: const Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.auto_awesome, color: Color(0xFFC4B5FD), size: 14),
+          SizedBox(width: 6),
+          Text(
+            'LOCAL AD STUDIO',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 10,
+              letterSpacing: 1,
+              fontWeight: FontWeight.bold,
             ),
           ),
         ],
