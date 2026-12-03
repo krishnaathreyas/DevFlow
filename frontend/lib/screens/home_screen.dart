@@ -94,18 +94,39 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              // Build the list of recent activities from the provider
-              ListView.separated(
-                itemCount: provider.recentActivities.length,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  final activity = provider.recentActivities[index];
-                  return _buildActivityItem(activity);
-                },
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: 15),
-              )
+              if (provider.recentActivities.isEmpty)
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1F1F3A),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.history, color: Colors.grey.shade400),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'No activity yet. Scan a product to get started.',
+                          style: TextStyle(color: Colors.grey.shade400),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                ListView.separated(
+                  itemCount: provider.recentActivities.length,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    final activity = provider.recentActivities[index];
+                    return _buildActivityItem(activity);
+                  },
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 15),
+                ),
             ],
           ),
         ),
