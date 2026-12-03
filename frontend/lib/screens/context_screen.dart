@@ -220,6 +220,13 @@ class _ContextScreenState extends State<ContextScreen> {
                     contentPadding: const EdgeInsets.all(16),
                     counterText: '${_contextController.text.length} characters',
                     counterStyle: TextStyle(color: Colors.grey.shade500),
+                    suffixIcon: _contextController.text.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: 'Clear marketing context',
+                            onPressed: _contextController.clear,
+                            icon: const Icon(Icons.clear, color: Colors.white70),
+                          ),
                   ),
                 ),
               ),
