@@ -62,7 +62,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
       backgroundColor: const Color(0xFF0F0F23),
       appBar: AppBar(
         title: const Text(
-          'Scan Product QR Code',
+          'Scan a Product QR',
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         centerTitle: true,
