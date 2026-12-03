@@ -29,16 +29,6 @@ class _ContextScreenState extends State<ContextScreen> {
     'Trade-in Offer',
   ];
 
-  // NEW: Language options
-  final List<Map<String, String>> _languageOptions = [
-    {'value': 'english', 'label': 'English'},
-    {'value': 'hindi', 'label': 'Delhi-Hindi'},
-    {'value': 'kannada', 'label': 'Bengaluru-Kannada'},
-    {'value': 'marathi', 'label': 'Mumbai-Marathi'},
-    {'value': 'tamil', 'label': 'Chennai-Tamil'},
-    {'value': 'telugu', 'label': 'Hyderabad-Telugu'},
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -172,7 +162,7 @@ class _ContextScreenState extends State<ContextScreen> {
                   ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                      color: const Color(0xFF8B88FF).withOpacity(0.35)),
+                      color: const Color(0xFF6366F1).withValues(alpha: 0.5)),
                 ),
                 child: Row(
                   children: [

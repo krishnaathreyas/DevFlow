@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:http/http.dart' as http;
 import '../models/product.dart';
 
@@ -49,7 +50,7 @@ class ApiService {
 
       final body = json.encode(payload);
 
-      print("🚀 POST /forge with payload: $body");
+      log("🚀 POST /forge with payload: $body");
 
       final response =
           await http.post(startJobUrl, headers: headers, body: body);
@@ -57,15 +58,15 @@ class ApiService {
       if (response.statusCode == 202) {
         // 202 Accepted is the correct code here
         final responseData = json.decode(response.body);
-        print("✅ Job started successfully with ID: ${responseData['jobId']}");
+        log("✅ Job started successfully with ID: ${responseData['jobId']}");
         return responseData['jobId'];
       } else {
-        print(
+        log(
             "❌ Error starting job: ${response.statusCode} - ${response.body}");
         return null;
       }
     } catch (e) {
-      print("❌ Network error while starting job: $e");
+      log("❌ Network error while starting job: $e");
       return null;
     }
   }
@@ -75,21 +76,21 @@ class ApiService {
   static Future<String?> getAdVideoUrl({required String productId}) async {
     final Uri adUrl = Uri.parse('$_baseUrl/products/$productId/advertisement');
     try {
-      print("🎬 GET /products/$productId/advertisement");
+      log("🎬 GET /products/$productId/advertisement");
       final response = await http.get(adUrl);
 
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
         final videoUrl = responseData['videoUrl'] as String?;
-        print("✅ Ad video URL received for $productId");
+        log("✅ Ad video URL received for $productId");
         return videoUrl;
       } else {
-        print(
+        log(
             "❌ No ad available: ${response.statusCode} - ${response.body}");
         return null;
       }
     } catch (e) {
-      print("❌ Network error fetching ad video URL: $e");
+      log("❌ Network error fetching ad video URL: $e");
       return null;
     }
   }
@@ -99,20 +100,20 @@ class ApiService {
       {required String jobId}) async {
     final Uri statusUrl = Uri.parse('$_baseUrl/status/$jobId');
     try {
-      print("...Polling GET /status/$jobId");
+      log("...Polling GET /status/$jobId");
       final response = await http.get(statusUrl);
 
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
-        print("...Status received: ${responseData['status']}");
+        log("...Status received: ${responseData['status']}");
         return responseData;
       } else {
-        print(
+        log(
             "❌ Error checking status: ${response.statusCode} - ${response.body}");
         return null;
       }
     } catch (e) {
-      print("❌ Network error while checking status: $e");
+      log("❌ Network error while checking status: $e");
       return null;
     }
   }
