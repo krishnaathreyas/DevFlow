@@ -695,6 +695,32 @@ flutter analyze
 flutter test
 ```
 
+### GitHub Actions CI/CD
+
+The workflow in `.github/workflows/ci-cd.yml` runs on pushes to branches and
+pull requests targeting `main`. It analyzes and tests the Flutter app, builds an
+Android debug APK, runs backend unit tests, validates the SAM template, and
+builds the Lambda packages. Pushes to `main` also publish the APK as a
+downloadable Actions artifact; it is a debug build for preview/testing, not a
+store-signed release.
+
+The AWS staging deployment is disabled by default. To enable it:
+
+1. Configure an AWS IAM role that trusts GitHub Actions OIDC for this repository
+   and the `staging` GitHub environment, with the permissions required by SAM
+   to deploy the stack.
+2. Add `AWS_ROLE_ARN` as a secret for the `staging` environment.
+3. Add the repository Actions variable `AWS_DEPLOY_ENABLED` with the value
+   `true`. Add required reviewers to the `staging` environment if deployment
+   approval is desired.
+
+After these settings are in place, a successful push to `main` deploys the
+`adforge-staging` SAM stack and runs an API smoke test. The staging template
+currently references the existing `adforge` S3 bucket and SSM parameter names;
+use isolated staging data and secrets before exercising the experimental
+generation endpoints. Production deployments and mobile app-store publishing
+are not automated by this workflow.
+
 ---
 
 ## 19. Current Limitations and Future Enhancements

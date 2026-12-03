@@ -25,13 +25,13 @@ class _ScannerScreenState extends State<ScannerScreen> {
     if (_isProcessing) return;
     setState(() => _isProcessing = true);
 
-    print("✅ QR Code Scanned. Raw Value: $barcodeValue");
+    debugPrint("✅ QR Code Scanned. Raw Value: $barcodeValue");
 
     // Look up product by exact QR identifier — no fallback
     final product = Product.findByQrId(barcodeValue);
 
     if (product == null) {
-      print("❌ Unknown QR code: $barcodeValue");
+      debugPrint("❌ Unknown QR code: $barcodeValue");
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -45,7 +45,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
       return;
     }
 
-    print("✅ Matched Product: ${product.name} (${product.id})");
+    debugPrint("✅ Matched Product: ${product.name} (${product.id})");
 
     // Set the product — AppProvider.setScannedProduct will auto-route
     // to ad playback if adUrl exists, or context screen otherwise
@@ -90,7 +90,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     Container(
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color: const Color(0xFF6366F1).withOpacity(0.7),
+                          color: const Color(0xFF6366F1).withValues(alpha: 0.7),
                           width: 3,
                         ),
                         borderRadius: BorderRadius.circular(20),
@@ -99,7 +99,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     if (_isProcessing)
                       Container(
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.5),
+                          color: Colors.black.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: const Center(

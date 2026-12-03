@@ -24,6 +24,14 @@ stack_name = "adforge-academia"
 profile = "adforge-new"
 disable_rollback = true
 
+[ci.deploy.parameters]
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = false
+resolve_s3 = true
+s3_prefix = "adforge-staging"
+region = "ap-south-1"
+stack_name = "adforge-staging"
+
 [default.package.parameters]
 resolve_s3 = true
 
