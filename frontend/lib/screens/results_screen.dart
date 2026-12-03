@@ -167,7 +167,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
           child: _buildBody(provider),
         ),
       ),
@@ -316,6 +316,9 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 const Text('Start Over', style: TextStyle(color: Colors.white)),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF6366F1),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
             ),
           ),
         )
@@ -335,37 +338,54 @@ class _ResultsScreenState extends State<ResultsScreen> {
             if (snapshot.connectionState == ConnectionState.done &&
                 _controller != null &&
                 _controller!.value.isInitialized) {
-              return AspectRatio(
-                aspectRatio: _controller!.value.aspectRatio,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      VideoPlayer(_controller!),
-                      // Play/Pause Button Overlay
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            _controller!.value.isPlaying
-                                ? _controller!.pause()
-                                : _controller!.play();
-                          });
-                        },
-                        child: Container(
-                          color: Colors
-                              .transparent, // Makes the whole area tappable
-                          child: Center(
-                            child: AnimatedOpacity(
-                              opacity: _controller!.value.isPlaying ? 0.0 : 1.0,
-                              duration: const Duration(milliseconds: 300),
-                              child: const Icon(Icons.play_circle_fill,
-                                  color: Colors.white70, size: 60),
+              return Container(
+                padding: const EdgeInsets.all(5),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF242442),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: Colors.white.withOpacity(0.08)),
+                ),
+                child: AspectRatio(
+                  aspectRatio: _controller!.value.aspectRatio,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        VideoPlayer(_controller!),
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              _controller!.value.isPlaying
+                                  ? _controller!.pause()
+                                  : _controller!.play();
+                            });
+                          },
+                          child: Container(
+                            color: Colors.transparent,
+                            child: Center(
+                              child: AnimatedOpacity(
+                                opacity:
+                                    _controller!.value.isPlaying ? 0.0 : 1.0,
+                                duration: const Duration(milliseconds: 300),
+                                child: Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black.withOpacity(0.35),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.play_circle_fill,
+                                    color: Colors.white,
+                                    size: 60,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               );
@@ -409,21 +429,39 @@ class _ResultsScreenState extends State<ResultsScreen> {
           width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFF1F1F3A),
-            borderRadius: BorderRadius.circular(12),
+            gradient: const LinearGradient(
+              colors: [Color(0xFF1D3A38), Color(0xFF1F1F3A)],
+            ),
+            border: Border.all(color: const Color(0xFF4ADE80).withOpacity(0.2)),
+            borderRadius: BorderRadius.circular(18),
           ),
           child: Row(
             children: [
-              const Icon(Icons.check_circle, color: Colors.green, size: 24),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF4ADE80).withOpacity(0.14),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: const Icon(
+                  Icons.check_circle,
+                  color: Color(0xFF4ADE80),
+                  size: 23,
+                ),
+              ),
               const SizedBox(width: 12),
-              Text(
-                isPreloadedAd
-                    ? '${provider.scannedProduct?.name ?? "Product"} Advertisement'
-                    : 'Ad Generation Complete!',
-                style: const TextStyle(
-                    fontSize: 16,
+              Expanded(
+                child: Text(
+                  isPreloadedAd
+                      ? '${provider.scannedProduct?.name ?? "Product"} Advertisement'
+                      : 'Ad Generation Complete!',
+                  style: const TextStyle(
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white),
+                    color: Colors.white,
+                  ),
+                ),
               ),
             ],
           ),
@@ -449,7 +487,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                   backgroundColor: const Color(0xFF6366F1),
                   padding: const EdgeInsets.symmetric(vertical: 15),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
+                      borderRadius: BorderRadius.circular(16)),
                 ),
               ),
             ),
@@ -468,10 +506,11 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 label: const Text('Share Ad',
                     style: TextStyle(color: Colors.white)),
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Colors.white),
+                  side: BorderSide(color: Colors.white.withOpacity(0.2)),
+                  backgroundColor: const Color(0xFF1F1F3A),
                   padding: const EdgeInsets.symmetric(vertical: 15),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
+                      borderRadius: BorderRadius.circular(16)),
                 ),
               ),
             ),
@@ -486,10 +525,11 @@ class _ResultsScreenState extends State<ResultsScreen> {
             label: const Text('Start New Ad',
                 style: TextStyle(color: Colors.white)),
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Color(0xFF2A2A4E)),
+              side: BorderSide(color: Colors.white.withOpacity(0.12)),
+              backgroundColor: const Color(0xFF1F1F3A),
               padding: const EdgeInsets.symmetric(vertical: 15),
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
+                  borderRadius: BorderRadius.circular(16)),
             ),
           ),
         ),
