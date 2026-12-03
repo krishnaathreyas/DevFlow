@@ -1,72 +1,62 @@
 import json
+from unittest.mock import Mock
 
-import pytest
+from botocore.exceptions import ClientError
 
-from hello_world import app
+from ad_video_function import app
 
 
-@pytest.fixture()
-def apigw_event():
-    """Generates API GW Event"""
+def test_known_product_returns_presigned_video_url(monkeypatch):
+    generate_url = Mock(return_value="https://example.test/video.mp4")
+    monkeypatch.setattr(app.s3_client, "generate_presigned_url", generate_url)
 
-    return {
-        "body": '{ "test": "body"}',
-        "resource": "/{proxy+}",
-        "requestContext": {
-            "resourceId": "123456",
-            "apiId": "1234567890",
-            "resourcePath": "/{proxy+}",
-            "httpMethod": "POST",
-            "requestId": "c6af9ac6-7b61-11e6-9a41-93e8deadbeef",
-            "accountId": "123456789012",
-            "identity": {
-                "apiKey": "",
-                "userArn": "",
-                "cognitoAuthenticationType": "",
-                "caller": "",
-                "userAgent": "Custom User Agent String",
-                "user": "",
-                "cognitoIdentityPoolId": "",
-                "cognitoIdentityId": "",
-                "cognitoAuthenticationProvider": "",
-                "sourceIp": "127.0.0.1",
-                "accountId": "",
-            },
-            "stage": "prod",
-        },
-        "queryStringParameters": {"foo": "bar"},
-        "headers": {
-            "Via": "1.1 08f323deadbeefa7af34d5feb414ce27.cloudfront.net (CloudFront)",
-            "Accept-Language": "en-US,en;q=0.8",
-            "CloudFront-Is-Desktop-Viewer": "true",
-            "CloudFront-Is-SmartTV-Viewer": "false",
-            "CloudFront-Is-Mobile-Viewer": "false",
-            "X-Forwarded-For": "127.0.0.1, 127.0.0.2",
-            "CloudFront-Viewer-Country": "US",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-            "Upgrade-Insecure-Requests": "1",
-            "X-Forwarded-Port": "443",
-            "Host": "1234567890.execute-api.us-east-1.amazonaws.com",
-            "X-Forwarded-Proto": "https",
-            "X-Amz-Cf-Id": "aaaaaaaaaae3VYQb9jd-nvCd-de396Uhbp027Y2JvkCPNLmGJHqlaA==",
-            "CloudFront-Is-Tablet-Viewer": "false",
-            "Cache-Control": "max-age=0",
-            "User-Agent": "Custom User Agent String",
-            "CloudFront-Forwarded-Proto": "https",
-            "Accept-Encoding": "gzip, deflate, sdch",
-        },
-        "pathParameters": {"proxy": "/examplepath"},
-        "httpMethod": "POST",
-        "stageVariables": {"baz": "qux"},
-        "path": "/examplepath",
+    response = app.lambda_handler(
+        {"pathParameters": {"productId": "PROD-S24ULTRA"}}, None
+    )
+
+    assert response["statusCode"] == 200
+    body = json.loads(response["body"])
+    assert body == {
+        "videoUrl": "https://example.test/video.mp4",
+        "productName": "Galaxy S24 Ultra",
+        "productId": "PROD-S24ULTRA",
     }
+    generate_url.assert_called_once_with(
+        "get_object",
+        Params={"Bucket": app.S3_BUCKET, "Key": "ads/s24.mp4"},
+        ExpiresIn=app.PRESIGN_EXPIRY,
+    )
 
 
-def test_lambda_handler(apigw_event):
+def test_unknown_product_returns_not_found(monkeypatch):
+    generate_url = Mock()
+    monkeypatch.setattr(app.s3_client, "generate_presigned_url", generate_url)
 
-    ret = app.lambda_handler(apigw_event, "")
-    data = json.loads(ret["body"])
+    response = app.lambda_handler(
+        {"pathParameters": {"productId": "UNKNOWN"}}, None
+    )
 
-    assert ret["statusCode"] == 200
-    assert "message" in ret["body"]
-    assert data["message"] == "hello world"
+    assert response["statusCode"] == 404
+    assert json.loads(response["body"]) == {
+        "error": "Product not found",
+        "productId": "UNKNOWN",
+    }
+    generate_url.assert_not_called()
+
+
+def test_s3_error_returns_internal_server_error(monkeypatch):
+    error = ClientError(
+        {"Error": {"Code": "AccessDenied", "Message": "Access denied"}},
+        "GetObject",
+    )
+    generate_url = Mock(side_effect=error)
+    monkeypatch.setattr(app.s3_client, "generate_presigned_url", generate_url)
+
+    response = app.lambda_handler(
+        {"pathParameters": {"productId": "PROD-S24ULTRA"}}, None
+    )
+
+    assert response["statusCode"] == 500
+    assert json.loads(response["body"]) == {
+        "error": "Failed to generate video URL"
+    }

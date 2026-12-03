@@ -1,50 +1,23 @@
 import os
 
-import boto3
 import pytest
 import requests
 
-"""
-Make sure env variable AWS_SAM_STACK_NAME exists with the name of the stack we are going to test. 
-"""
 
+def test_ad_video_endpoint_returns_product_data():
+    api_base_url = os.environ.get("ADFORGE_API_BASE_URL")
+    if not api_base_url:
+        pytest.skip("ADFORGE_API_BASE_URL is only set for deployed smoke tests")
 
-class TestApiGateway:
+    response = requests.get(
+        f"{api_base_url.rstrip('/')}/products/PROD-S24ULTRA/advertisement",
+        timeout=20,
+    )
 
-    @pytest.fixture()
-    def api_gateway_url(self):
-        """Get the API Gateway URL from Cloudformation Stack outputs"""
-        stack_name = os.environ.get("AWS_SAM_STACK_NAME")
-
-        if stack_name is None:
-            raise ValueError(
-                "Please set the AWS_SAM_STACK_NAME environment variable to the name of your stack"
-            )
-
-        client = boto3.client("cloudformation")
-
-        try:
-            response = client.describe_stacks(StackName=stack_name)
-        except Exception as e:
-            raise Exception(
-                f"Cannot find stack {stack_name} \n"
-                f'Please make sure a stack with the name "{stack_name}" exists'
-            ) from e
-
-        stacks = response["Stacks"]
-        stack_outputs = stacks[0]["Outputs"]
-        api_outputs = [
-            output for output in stack_outputs if output["OutputKey"] == "HelloWorldApi"
-        ]
-
-        if not api_outputs:
-            raise KeyError(f"HelloWorldAPI not found in stack {stack_name}")
-
-        return api_outputs[0]["OutputValue"]  # Extract url from stack outputs
-
-    def test_api_gateway(self, api_gateway_url):
-        """Call the API Gateway endpoint and check the response"""
-        response = requests.get(api_gateway_url)
-
-        assert response.status_code == 200
-        assert response.json() == {"message": "hello world"}
+    assert response.status_code == 200
+    body = response.json()
+    assert body["productId"] == "PROD-S24ULTRA"
+    assert body["productName"] == "Galaxy S24 Ultra"
+    video_url = body.get("videoUrl")
+    if not isinstance(video_url, str) or not video_url.startswith("https://"):
+        pytest.fail("API did not return an HTTPS video URL")
