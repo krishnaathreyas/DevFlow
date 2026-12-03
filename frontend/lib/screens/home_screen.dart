@@ -80,7 +80,7 @@ class HomeScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Create Your\nLocal Ads',
+                              'Create Your\nNeighborhood Ads',
                               style: TextStyle(
                                 fontSize: 30,
                                 height: 1.05,
