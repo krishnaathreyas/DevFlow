@@ -146,11 +146,11 @@ class AppProvider with ChangeNotifier {
       _pendingVideoUrl = videoUrl;
       _urlFetched = true;
       _urlFetchFailed = videoUrl == null;
-      print("✅ Ad URL fetched for ${product.name}: ${videoUrl != null ? 'success' : 'null'}");
+      debugPrint("✅ Ad URL fetched for ${product.name}: ${videoUrl != null ? 'success' : 'null'}");
     } catch (e) {
       _urlFetched = true;
       _urlFetchFailed = true;
-      print("❌ Failed to fetch ad URL for ${product.id}: $e");
+      debugPrint("❌ Failed to fetch ad URL for ${product.id}: $e");
     }
     // Don't notifyListeners here — let the anticipation timer drive UI updates.
     // If the timer has already finished, _onAnticipationComplete will handle it.
@@ -174,7 +174,7 @@ class AppProvider with ChangeNotifier {
       _error = 'Could not load advertisement for ${product.name}. Please try again.';
       _generationStatus = '';
       _adProgress = 0.0;
-      print("❌ Ad video URL unavailable for ${product.id}");
+      debugPrint("❌ Ad video URL unavailable for ${product.id}");
     } else {
       _generatedVideoUrl = _pendingVideoUrl;
       _isGenerating = false;
@@ -186,7 +186,7 @@ class AppProvider with ChangeNotifier {
           title: 'Ad Loaded',
           subtitle: product.name,
           time: 'Just now'));
-      print("✅ Playing pre-uploaded ad for ${product.name}");
+      debugPrint("✅ Playing pre-uploaded ad for ${product.name}");
     }
     notifyListeners();
   }
@@ -216,10 +216,10 @@ class AppProvider with ChangeNotifier {
     notifyListeners();
 
     // Add a print statement here to see what's being passed
-    print("--- API Call to startVideoGenerationJob ---");
-    print("Product: ${_scannedProduct!.name}");
-    print("Context: $_marketingContext");
-    print("------------------------------------------");
+    debugPrint("--- API Call to startVideoGenerationJob ---");
+    debugPrint("Product: ${_scannedProduct!.name}");
+    debugPrint("Context: $_marketingContext");
+    debugPrint("------------------------------------------");
 
     // UPDATED: Now includes language parameter
     final jobId = await ApiService.startVideoGenerationJob(
@@ -270,7 +270,7 @@ class AppProvider with ChangeNotifier {
               title: 'New Ad Generated',
               subtitle: _scannedProduct?.name ?? 'Custom Product',
               time: 'Just now'));
-          print("Final Video URL: $_generatedVideoUrl");
+          debugPrint("Final Video URL: $_generatedVideoUrl");
         } else if (status == 'FAILED') {
           _generationStatus = "Video generation failed.";
           _error = statusResult['errorMessage'] ??

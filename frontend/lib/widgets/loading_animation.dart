@@ -4,8 +4,7 @@ import 'dart:math' as math;
 class InteractiveLoadingWidget extends StatefulWidget {
   final double progress; // Add this parameter
 
-  const InteractiveLoadingWidget({Key? key, required this.progress})
-      : super(key: key);
+  const InteractiveLoadingWidget({super.key, required this.progress});
 
   @override
   State<InteractiveLoadingWidget> createState() =>
@@ -173,9 +172,9 @@ class LoadingPainter extends CustomPainter {
     final progressPaint = Paint()
       ..shader = LinearGradient(
         colors: [
-          const Color(0xFF6366F1).withOpacity(0.8),
-          const Color(0xFF8B5CF6).withOpacity(0.8),
-          const Color(0xFFA855F7).withOpacity(0.8),
+          const Color(0xFF6366F1).withValues(alpha: 0.8),
+          const Color(0xFF8B5CF6).withValues(alpha: 0.8),
+          const Color(0xFFA855F7).withValues(alpha: 0.8),
         ],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
@@ -197,9 +196,9 @@ class LoadingPainter extends CustomPainter {
     final outerRingPaint = Paint()
       ..shader = LinearGradient(
         colors: [
-          const Color(0xFF6366F1).withOpacity(0.3),
-          const Color(0xFF8B5CF6).withOpacity(0.3),
-          const Color(0xFFA855F7).withOpacity(0.3),
+          const Color(0xFF6366F1).withValues(alpha: 0.3),
+          const Color(0xFF8B5CF6).withValues(alpha: 0.3),
+          const Color(0xFFA855F7).withValues(alpha: 0.3),
         ],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
@@ -260,7 +259,7 @@ class LoadingPainter extends CustomPainter {
     canvas.rotate(-rotationValue * 1.5);
 
     final innerPaint = Paint()
-      ..color = const Color(0xFF8B5CF6).withOpacity(0.6)
+      ..color = const Color(0xFF8B5CF6).withValues(alpha: 0.6)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
 
@@ -282,8 +281,8 @@ class LoadingPainter extends CustomPainter {
     final trailPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          const Color(0xFF6366F1).withOpacity(0.8),
-          const Color(0xFF6366F1).withOpacity(0.0),
+          const Color(0xFF6366F1).withValues(alpha: 0.8),
+          const Color(0xFF6366F1).withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromCircle(center: Offset.zero, radius: 40))
       ..style = PaintingStyle.fill;
@@ -449,7 +448,7 @@ class FlyingCharacterPainter extends CustomPainter {
 
     // Draw trail
     final trailPaint = Paint()
-      ..color = const Color(0xFF6366F1).withOpacity(0.3)
+      ..color = const Color(0xFF6366F1).withValues(alpha: 0.3)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3;
 
@@ -496,8 +495,8 @@ class FlyingCharacterPainter extends CustomPainter {
     final flamePaint = Paint()
       ..shader = LinearGradient(
         colors: [
-          Colors.orange.withOpacity(0.8),
-          Colors.red.withOpacity(0.4),
+          Colors.orange.withValues(alpha: 0.8),
+          Colors.red.withValues(alpha: 0.4),
           Colors.transparent,
         ],
         begin: Alignment.topCenter,
@@ -516,7 +515,7 @@ class FlyingCharacterPainter extends CustomPainter {
 
     // Draw central loading indicator
     final centerPaint = Paint()
-      ..color = const Color(0xFF6366F1).withOpacity(0.2)
+      ..color = const Color(0xFF6366F1).withValues(alpha: 0.2)
       ..style = PaintingStyle.fill;
 
     canvas.drawCircle(center, 8, centerPaint);

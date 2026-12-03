@@ -50,7 +50,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   // --- UPDATED DOWNLOAD HELPER ---
   Future<File?> _downloadVideo(String url) async {
-    print("🔄 Starting video download from: $url");
+    debugPrint("🔄 Starting video download from: $url");
     try {
       final dio = Dio();
       final tempDir = await getTemporaryDirectory();
@@ -61,13 +61,13 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
       final file = File(tempPath);
       if (await file.exists() && await file.length() > 0) {
-        print("✅ Download completed successfully to: $tempPath");
+        debugPrint("✅ Download completed successfully to: $tempPath");
         return file;
       } else {
         throw Exception('Downloaded file is empty or does not exist.');
       }
     } catch (e) {
-      print("❌ Error during video download: $e");
+      debugPrint("❌ Error during video download: $e");
       return null;
     }
   }
@@ -99,7 +99,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
         throw Exception('Download failed, file not available.');
       }
     } catch (e) {
-      print("❌ Error saving to gallery: $e");
+      debugPrint("❌ Error saving to gallery: $e");
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -134,7 +134,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
         throw Exception('Download failed, file not available for sharing.');
       }
     } catch (e) {
-      print("❌ Error preparing for share: $e");
+      debugPrint("❌ Error preparing for share: $e");
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(

@@ -36,7 +36,7 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
+              SizedBox(
                 height: 180,
                 width: double.infinity,
                 child: ClipRRect(
@@ -126,7 +126,7 @@ class HomeScreen extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: activity.iconColor.withOpacity(0.2),
+              color: activity.iconColor.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(activity.icon, color: activity.iconColor, size: 20),

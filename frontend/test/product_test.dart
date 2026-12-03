@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../lib/models/product.dart';
+import 'package:ad_forge/models/product.dart';
 
 void main() {
   group('Product.findByQrId', () {
