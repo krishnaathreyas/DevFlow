@@ -26,6 +26,7 @@ class _ContextScreenState extends State<ContextScreen> {
     'Holiday Season Deal',
     'New Product Launch',
     'Local Community Event',
+    'Weekend Promotion',
     'Trade-in Offer',
   ];
 
