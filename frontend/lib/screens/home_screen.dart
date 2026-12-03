@@ -80,7 +80,7 @@ class HomeScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Forge Your\nLocal Ads',
+                              'Create Your\nLocal Ads',
                               style: TextStyle(
                                 fontSize: 30,
                                 height: 1.05,
@@ -114,7 +114,7 @@ class HomeScreen extends StatelessWidget {
                   },
                   icon: const Icon(Icons.qr_code_scanner, color: Colors.white),
                   label: const Text(
-                    'Scan QR Code',
+                    'Scan a Product',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
