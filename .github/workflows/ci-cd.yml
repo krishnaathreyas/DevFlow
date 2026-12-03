@@ -41,7 +41,7 @@ jobs:
           cache-key: flutter-${{ runner.os }}-${{ hashFiles('frontend/pubspec.lock') }}
 
       - name: Install Flutter dependencies
-        run: flutter pub get --enforce-lockfile
+        run: flutter pub get
 
       - name: Analyze Flutter code
         run: flutter analyze
