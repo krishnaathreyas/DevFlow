@@ -78,7 +78,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                   width: 42,
                   height: 42,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF6366F1).withOpacity(0.16),
+                    color: const Color(0xFF6366F1).withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Icon(
@@ -192,7 +192,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     if (_isProcessing)
                       Container(
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.6),
+                          color: Colors.black.withValues(alpha: 0.6),
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: const Center(
@@ -226,7 +226,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 icon: const Icon(Icons.keyboard_alt_outlined, size: 20),
                 style: OutlinedButton.styleFrom(
                   backgroundColor: const Color(0xFF1F1F3A),
-                  side: BorderSide(color: Colors.white.withOpacity(0.1)),
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),

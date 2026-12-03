@@ -36,14 +36,14 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              Container(
                 height: 180,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF6366F1).withOpacity(0.18),
+                      color: const Color(0xFF6366F1).withValues(alpha: 0.18),
                       blurRadius: 28,
                       offset: const Offset(0, 12),
                     ),
@@ -61,8 +61,8 @@ class HomeScreen extends StatelessWidget {
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                              Colors.black.withOpacity(0.05),
-                              Colors.black.withOpacity(0.8),
+                              Colors.black.withValues(alpha: 0.05),
+                              Colors.black.withValues(alpha: 0.8),
                             ],
                           ),
                         ),
@@ -124,7 +124,7 @@ class HomeScreen extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6366F1),
                     elevation: 4,
-                    shadowColor: const Color(0xFF6366F1).withOpacity(0.35),
+                    shadowColor: const Color(0xFF6366F1).withValues(alpha: 0.35),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18),
                     ),
@@ -212,7 +212,7 @@ class HomeScreen extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: [Color(0xFF242442), Color(0xFF19192F)],
         ),
-        border: Border.all(color: Colors.white.withOpacity(0.06)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
@@ -271,9 +271,9 @@ class _HeroBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.38),
+        color: Colors.black.withValues(alpha: 0.38),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withOpacity(0.2)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
       ),
       child: const Row(
         mainAxisSize: MainAxisSize.min,

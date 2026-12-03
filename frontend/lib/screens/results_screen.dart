@@ -343,7 +343,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 decoration: BoxDecoration(
                   color: const Color(0xFF242442),
                   borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: Colors.white.withOpacity(0.08)),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
                 ),
                 child: AspectRatio(
                   aspectRatio: _controller!.value.aspectRatio,
@@ -371,7 +371,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                                 child: Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
-                                    color: Colors.black.withOpacity(0.35),
+                                    color: Colors.black.withValues(alpha: 0.35),
                                     shape: BoxShape.circle,
                                   ),
                                   child: const Icon(
@@ -432,7 +432,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
             gradient: const LinearGradient(
               colors: [Color(0xFF1D3A38), Color(0xFF1F1F3A)],
             ),
-            border: Border.all(color: const Color(0xFF4ADE80).withOpacity(0.2)),
+            border: Border.all(
+              color: const Color(0xFF4ADE80).withValues(alpha: 0.2)),
             borderRadius: BorderRadius.circular(18),
           ),
           child: Row(
@@ -441,7 +442,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF4ADE80).withOpacity(0.14),
+                  color: const Color(0xFF4ADE80).withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: const Icon(
@@ -506,7 +507,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 label: const Text('Share Ad',
                     style: TextStyle(color: Colors.white)),
                 style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: Colors.white.withOpacity(0.2)),
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
                   backgroundColor: const Color(0xFF1F1F3A),
                   padding: const EdgeInsets.symmetric(vertical: 15),
                   shape: RoundedRectangleBorder(
@@ -525,7 +526,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
             label: const Text('Start New Ad',
                 style: TextStyle(color: Colors.white)),
             style: OutlinedButton.styleFrom(
-              side: BorderSide(color: Colors.white.withOpacity(0.12)),
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
               backgroundColor: const Color(0xFF1F1F3A),
               padding: const EdgeInsets.symmetric(vertical: 15),
               shape: RoundedRectangleBorder(
