@@ -36,9 +36,9 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: "3.38.9"
           cache: true
-          cache-key: flutter-${{ runner.os }}-${{ hashFiles('frontend/pubspec.lock') }}
+          cache-key: flutter-3.38.9-${{ runner.os }}-${{ hashFiles('frontend/pubspec.lock') }}
 
       - name: Install Flutter dependencies
         run: flutter pub get
