@@ -40,6 +40,18 @@ jobs:
           cache: true
           cache-key: flutter-3.38.9-${{ runner.os }}-${{ hashFiles('frontend/pubspec.lock') }}
 
+      - name: Verify Flutter SDK
+        shell: bash
+        run: |
+          flutter --version
+          dart --version
+          which flutter
+          flutter doctor -v
+          flutter --version --machine | grep -q '"frameworkVersion"[[:space:]]*:[[:space:]]*"3.38.9"' || {
+            echo "Expected Flutter 3.38.9 on PATH." >&2
+            exit 1
+          }
+
       - name: Install Flutter dependencies
         run: flutter pub get
 
